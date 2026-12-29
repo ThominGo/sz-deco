@@ -211,6 +211,12 @@ const F={s:.92,ox:896},E=[
  {...F,oy:1025,toit:1916,murs:745,sol:245,i:1,T:[1,0,0],h:0,v:1,u:0,m:[1,.22,.22]},
  {...F,oy:721,toit:2316,murs:1335,sol:585,i:1,T:[1,1,0],h:0,v:1,u:0,m:[.22,1,.22]},
  {...F,oy:300,toit:2316,murs:1485,sol:1085,i:1,T:[1,1,1],h:0,v:1,u:0,m:[.22,.22,1]}];
+// Sur ordinateur, la maison est plus petite. T : taille des étapes ; les couches voisines gardent leur distance à l'écran
+const T=.7,D=E.map((e,n)=>{
+ if(n<2)return {...e,s:.66,ox:1018,oy:461};
+ if(n==2)return {...e,s:.42,ox:1060,oy:592};
+ const z=[e.murs,e.sol,0][n-3],c=[455,474,509][n-3],q=e.s/T,k=x=>z+(x-z)*q;
+ return {...e,s:T,ox:992,oy:[490,490,500][n-3]-(c-e.oy)/e.s*T,toit:k(e.toit),murs:k(e.murs),sol:k(e.sol),fac:k(0)}}).map(e=>({fac:0,...e}));
 const O={toit:[-522.92,-50.2],murs:[-464.73,-135.6],sol:[-464.73,-13.8],meubles:[-389.55,130.4],facade:[-464.73,-172]};
 const $=i=>document.getElementById(i),main=$('maison'),M=[...document.querySelectorAll('.metier')];
 const calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -221,7 +227,7 @@ const voir=(e,o)=>{e.style.opacity=o;e.style.visibility=o<.01?'hidden':'visible'
 function boutonsEtat(c){[...$('etapes').children].forEach((b,i)=>b.setAttribute('aria-current',c.u<.5&&c.m[i]>.6))}
 // Sur téléphone, la maison des trois premières scènes est centrée dans l'espace libre entre les textes
 // (k : milieu de la maison dans le dessin, h : sa hauteur)
-function scenes(){if(W>800)return E;const f=Math.min(W/1060,H*.62/800),bas=i=>$(i).offsetTop+$(i).offsetHeight+12,l=[...E];
+function scenes(){if(W>800)return D;const f=Math.min(W/1060,H*.62/800),bas=i=>$(i).offsetTop+$(i).offsetHeight+12,l=[...E];
  const centre=(n,t,b,k,h)=>{const s=Math.min(.8,(b-t)/(h*f));l[n]={...E[n],s,oy:((t+b)/2-H*.41)/f+470-k*s}};
  const a=bas('accroche'),z=$('titre').offsetTop-12;centre(0,a,z,199,864);centre(1,a,z,103,1055);
  centre(2,bas('vue'),$('etapes').offsetTop-16,-266,1800);return l}
@@ -237,7 +243,7 @@ function dessine(p){
  if(petit)c.ox=980-85*c.s;
  const dx=petit?W/2-980*f:W-1512*f,dy=petit?H*.41-470*f:(H-920*f)/2;
  const pose=(id,k,z,o)=>{const g=$(id),s=c.s*f;g.setAttribute('transform',`translate(${dx+(c.ox+O[k][0]*c.s)*f} ${dy+(c.oy+(O[k][1]-z)*c.s)*f}) scale(${s})`);g.setAttribute('opacity',o);g.style.display=o<.01?'none':''};
- pose('Façade','facade',0,1);pose('FaçadeT','facade',0,c.T[2]);
+ pose('Façade','facade',c.fac||0,1);pose('FaçadeT','facade',c.fac||0,c.T[2]);
  pose('Sol','sol',c.sol,c.i);pose('SolT','sol',c.sol,c.i*c.T[1]);
  pose('Murs','murs',c.murs,c.i);pose('MursT','murs',c.murs,c.i*c.T[0]);
  pose('Meubles','meubles',c.sol,c.i);pose('Toit','toit',c.toit,1);
