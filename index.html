@@ -14,12 +14,13 @@
 @font-face{font-family:AHG;src:url(polices/ahg-regular.woff2) format("woff2");font-display:swap}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#F3F3F1;color:#141414;color-scheme:light;font:16px/1.45 Inter,Helvetica,Arial,sans-serif;letter-spacing:-.01em}
-#maison{height:760vh}
+#maison{height:660vh}
 #scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 svg{position:absolute;inset:0;width:100%;height:100%}
 svg path{vector-effect:non-scaling-stroke}svg path:not([fill]){fill:none}
 header{position:absolute;z-index:3;inset:0 0 auto;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
 header>*{pointer-events:auto}
+nav{position:absolute;left:21vw;display:flex;gap:27px}
 header b{font-weight:400;font-size:26px;letter-spacing:-.04em}
 a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:14px;min-height:44px}
 a i{width:56px;height:56px;border-radius:50%;background:#FF4B14;display:grid;place-items:center}
@@ -32,52 +33,61 @@ p{margin:0;font-family:"Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:
 .metier{position:absolute;left:24px;z-index:2;width:min(340px,24vw)}
 .metier::before{content:"";position:absolute;top:0;left:0;height:1px;width:var(--l,100%);background:#141414}
 h3{margin:16px 0 10px;font-weight:400;font-size:clamp(28px,2.65vw,40px);line-height:1;letter-spacing:-.06em}
-#vue{display:none}
+#vue{position:absolute;z-index:2;left:18px;top:clamp(72px,11.5vh,106px)}
 @media(max-width:800px){
- header{padding:12px 16px}a span{display:none}a i{width:48px;height:48px}header b{font-size:22px}
+ nav{display:none}header{padding:12px 16px}a span{display:none}a i{width:48px;height:48px}header b{font-size:22px}
  #accroche{left:16px;top:76px;right:16px;font-size:14px}
  .grand{left:14px;bottom:28px}
- #vue{display:block}
+ #vue{left:14px;top:76px}
  .metier{width:auto;top:auto!important;bottom:0;left:0;right:0;padding:1px 16px 32px;background:#F3F3F1}.metier::before{left:16px;right:16px;width:auto}
 }
 
 section h3{font-family:inherit}
 #avant{display:grid;grid-template-columns:minmax(0,366fr) minmax(0,543fr) minmax(0,543fr);gap:12px;padding:120px 24px}
 #avant p{margin-top:18px;max-width:230px}#avant h2{margin-left:-6px}
-img{display:block;width:100%;object-fit:cover;background:#E8E8E8}
-#avant img{aspect-ratio:543/760}
+.ph{position:relative;overflow:hidden;background:#E8E8E8}
+.ph img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;will-change:transform}
+.ph.x img{left:-10%;top:0;width:120%;height:100%}
+#avant .ph{aspect-ratio:543/760}
 .cadre{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;padding:28px 0 32px}
 .tete{display:flex;justify-content:space-between;align-items:center;padding:0 24px 0 18px;gap:24px}
 .tete u{text-underline-offset:4px;flex:none}
 #piste{list-style:none;margin:28px 0 0;padding:0 24px;display:flex;gap:24px;flex:1;min-height:0;width:max-content;will-change:transform}
 #piste li{width:34vw;display:flex;flex-direction:column;flex:none}
-#piste img{flex:1;min-height:0}
+#piste .ph{flex:1;min-height:0}
 #piste h3{margin:20px 0 16px;font-size:28px;letter-spacing:-.04em}
 dl{margin:0;font-size:15px}dl div{display:flex;justify-content:space-between;border-top:1px solid #141414;padding:5px 0 6px}dt{font-weight:500}dd{margin:0}
-#devis{background:#E8E8E8;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,472fr);grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:24px;padding:40px 24px 48px;margin-top:80px}
+#devis{background:#E8E8E8;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:40px 24px 28px;margin-top:80px}
 #devis>div{display:flex;flex-direction:column;justify-content:space-between;gap:48px}#devis h2{margin-left:-6px}
 #devis p{max-width:230px}#devis b{font-weight:400;font-size:clamp(36px,3.5vw,52px);letter-spacing:-.06em}
-form{display:flex;flex-direction:column}
-label{font-size:18px}input{font:18px Inter,sans-serif;color:inherit;border:0;border-bottom:1px solid #141414;background:none;border-radius:0;height:44px;margin-bottom:28px;padding:0}
-input:focus-visible{outline:0;border-bottom-width:2px}
-button{font:500 18px Inter,sans-serif;letter-spacing:-.01em;color:#F3F3F1;background:#FF4B14;border:0;border-radius:40px;min-height:72px;padding:0 26px;display:flex;justify-content:space-between;align-items:center;margin-top:48px;cursor:pointer}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.9vh,28px) 24px;align-content:space-between}
+.large,fieldset{grid-column:1/-1}
+label,legend{font-size:18px;padding:0}
+input,textarea{display:block;width:100%;font:18px/1.45 Inter,sans-serif;color:inherit;border:0;border-bottom:1px solid #141414;background:none;border-radius:0;height:44px;padding:0}
+textarea{height:auto;padding:8px 0;resize:vertical}
+input:focus-visible,textarea:focus-visible{outline:0;box-shadow:0 1px #141414}
+fieldset{border:0;margin:0;padding:0}legend{margin-bottom:10px}
+.case{position:relative;display:inline-block;margin:0 6px 6px 0}.case input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.case span{display:block;background:#fff;border-radius:40px;padding:10px 20px;font-size:16px;font-weight:500;line-height:24px}
+.case input:checked+span{background:#171717;color:#F3F3F1}.case input:focus-visible+span{outline:2px solid #141414;outline-offset:2px}
+button{font:500 18px Inter,sans-serif;letter-spacing:-.01em;color:#F3F3F1;background:#FF4B14;border:0;border-radius:40px;min-height:72px;padding:0 26px;display:flex;justify-content:space-between;align-items:center;width:100%;cursor:pointer}
 button i{width:20px;height:20px;background:linear-gradient(#F3F3F1,#F3F3F1) center/100% 1.5px no-repeat,linear-gradient(#F3F3F1,#F3F3F1) center/1.5px 100% no-repeat}
 button:focus-visible{outline:2px solid #141414;outline-offset:3px}
-#devis #etat{max-width:none;min-height:24px;margin-top:12px}
-footer{padding:40px 24px 0;overflow:hidden}footer>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+#devis #etat{max-width:none;min-height:23px;margin-top:8px}
+footer{padding:40px 24px 0;overflow:hidden;background:#FF4B14;color:#F3F3F1}footer>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 strong{display:block;font:400 31.3vw/1 AHG,"Helvetica Neue",Helvetica,sans-serif;letter-spacing:-.06em;margin:2vw 0 0 -1vw;white-space:nowrap}
 .libre .cadre{position:static;height:auto;overflow:visible}
-.libre #piste{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:16px}.libre #piste li{scroll-snap-align:start}.libre #piste img{flex:none;aspect-ratio:420/620}
+.libre #piste{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:16px}.libre #piste li{scroll-snap-align:start}.libre #piste .ph{flex:none;aspect-ratio:420/620}
 @media(max-width:1250px){.metier p{font-size:13.5px}}
 @media(max-width:800px){
  .metier p{font-size:16px}.grand{right:16px}strong{font-size:29.4vw}
- #avant{grid-template-columns:repeat(2,minmax(0,1fr));padding:80px 16px;gap:8px}#avant div{grid-column:1/-1;margin-bottom:20px}
+ #avant{grid-template-columns:repeat(2,minmax(0,1fr));padding:80px 16px;gap:8px}#avant>div:first-child{grid-column:1/-1;margin-bottom:20px}
  .cadre{padding:0}.tete{padding:0 16px 0 14px;flex-wrap:wrap;gap:12px}#piste{padding:0 16px;gap:12px}#piste li{width:76vw}
- #devis{grid-template-columns:minmax(0,1fr);padding:40px 16px}footer{padding:32px 16px 0}footer>div{grid-template-columns:repeat(2,minmax(0,1fr))}footer p{font-size:14px;overflow-wrap:anywhere}
+ #devis{grid-template-columns:minmax(0,1fr);gap:40px;padding:40px 16px}form{gap:24px 16px}form>div{grid-column:1/-1}footer{padding:32px 16px 0}footer>div{grid-template-columns:repeat(2,minmax(0,1fr))}footer p{font-size:14px;overflow-wrap:anywhere}
 }
 </style></head><body>
 <main><section id="maison"><div id="scene">
-<header><b>SZ DÉCO</b><a href="#devis"><span>Demander un devis</span><i></i></a></header>
+<header><b>SZ DÉCO</b><nav><a href="#maison" id="versmetiers">Prestations</a><a href="#chantiers">Réalisations</a></nav><a href="#devis"><span>Demander un devis</span><i></i></a></header>
 <p id="accroche">Peinture, sols et ravalement de façade,<br>à La Courneuve et alentour.</p>
 <svg role="img" aria-label="Maison en vue éclatée : toit, murs, sols et façade se séparent">
 <g id="Façade">
@@ -129,35 +139,44 @@ strong{display:block;font:400 31.3vw/1 AHG,"Helvetica Neue",Helvetica,sans-serif
 <path stroke="#171717" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" d="M4 316.3L692.9 714M4 316.3L4 328.6L692.9 726.4M263.6 4L4 316.3M901.5 235.1L523.1 16.6L263.6 4M263.6 4L901.5 372.3M692.9 726.4L692.9 714M692.9 714L721.5 679.6M692.9 726.4L741.2 668.2M721.5 679.6L945.1 410.6M741.2 668.2L952.4 414.1M741.2 668.2L1163.7 424.3M945.2 249.1L901.5 223.9M901.5 223.9L901.5 235.1M988.8 223.9L945.2 198.7L901.5 223.9M901.5 235.1L901.5 372.3M901.5 372.3L901.5 385.5L945.1 410.6M945.2 260.3L945.2 249.1M988.8 223.9L945.2 249.1M945.2 397.5L945.2 260.3M945.2 410.5L945.2 397.5M945.2 410.7L952.4 406.5M952.4 406.5L960.1 402.1M952.4 414.1L952.4 408M952.4 414.1L1163.7 424.3M960.1 402.1L1212 414.3M960.1 402.1L988.8 385.5L988.8 285.5M988.8 285.5L988.8 223.9M1212 414.3L988.8 285.5M1163.7 424.3L1212 426.7L1212 414.3"/></g>
 </svg>
 <h1 class="grand" id="titre">Ce qui se voit,<br>c'est notre métier.</h1>
-<h2 class="grand" id="vue">Ce que nous savons faire</h2>
-<div class="metier" style="top:35.9%"><h3>Peinture et enduits</h3><p>Murs, plafonds et boiseries, en neuf ou en rénovation. Stucco, patines et revêtements muraux.</p></div>
-<div class="metier" style="top:58.7%"><h3>Sols</h3><p>Parquet, moquette, PVC et linoléum.</p></div>
-<div class="metier" style="top:76.1%"><h3>Façade</h3><p>Nettoyage, reprise et peinture des façades.</p></div>
+<h2 id="vue">Ce que nous<br>savons faire.</h2>
+<div class="metier" style="top:38.6%"><h3>Peinture et enduits</h3><p>Murs, plafonds et boiseries, en neuf ou en rénovation. Stucco, patines et revêtements muraux.</p></div>
+<div class="metier" style="top:60.4%"><h3>Sols</h3><p>Parquet, moquette, PVC et linoléum.</p></div>
+<div class="metier" style="top:77.4%"><h3>Façade</h3><p>Nettoyage, reprise et peinture des façades.</p></div>
 </div></section>
-<section id="avant"><div><h2>Avant,<br>Après</h2><p>La même pièce, avant et après notre passage.</p></div><img src="img/avant.jpg" alt="La pièce avant travaux, cheminée en bois brun"><img src="img/apres.jpg" alt="La même pièce après travaux, boiseries roses"></section>
+<section id="avant"><div><h2>Avant,<br>Après</h2><p>La même pièce, avant et après notre passage.</p></div><div class="ph"><img src="img/avant.jpg" alt="La pièce avant travaux, cheminée en bois brun"></div><div class="ph"><img src="img/apres.jpg" alt="La même pièce après travaux, boiseries roses"></div></section>
 <section id="chantiers"><div class="cadre"><div class="tete"><h2>Nos chantiers</h2><u>Toutes les réalisations</u></div>
 <ul id="piste" tabindex="0" aria-label="Chantiers, à faire défiler">
-<li><img src="img/salle.jpg" alt="Salle de réunion aux boiseries bleu gris"><h3>Salle et boiseries</h3><dl><div><dt>Lieu</dt><dd>[Ville]</dd></div><div><dt>Année</dt><dd>[Année]</dd></div><div><dt>Surface</dt><dd>[Surface]</dd></div><div><dt>Travaux</dt><dd>Peinture</dd></div></dl></li>
-<li><img src="img/agence.jpg" alt="Agence aux murs orange et comptoir lumineux"><h3>Agence</h3><dl><div><dt>Lieu</dt><dd>[Ville]</dd></div><div><dt>Année</dt><dd>[Année]</dd></div><div><dt>Surface</dt><dd>[Surface]</dd></div><div><dt>Travaux</dt><dd>[Travaux]</dd></div></dl></li>
-<li><img src="img/couloir.jpg" alt="Couloir clair avec main courante"><h3>Couloir</h3><dl><div><dt>Lieu</dt><dd>[Ville]</dd></div><div><dt>Année</dt><dd>[Année]</dd></div><div><dt>Surface</dt><dd>[Surface]</dd></div><div><dt>Travaux</dt><dd>[Travaux]</dd></div></dl></li>
-<li><img src="img/escalier.jpg" alt="Escalier en bois vu du dessus"><h3>Escalier</h3><dl><div><dt>Lieu</dt><dd>[Ville]</dd></div><div><dt>Année</dt><dd>[Année]</dd></div><div><dt>Surface</dt><dd>[Surface]</dd></div><div><dt>Travaux</dt><dd>[Travaux]</dd></div></dl></li>
+<li><div class="ph x"><img src="img/salle.jpg" alt="Salle de réunion aux boiseries bleu gris"></div><h3>Salle et boiseries</h3><dl><div><dt>Lieu</dt><dd>[Ville]</dd></div><div><dt>Année</dt><dd>[Année]</dd></div><div><dt>Surface</dt><dd>[Surface]</dd></div><div><dt>Travaux</dt><dd>Peinture</dd></div></dl></li>
+<li><div class="ph x"><img src="img/agence.jpg" alt="Agence aux murs orange et comptoir lumineux"></div><h3>Agence</h3><dl><div><dt>Lieu</dt><dd>[Ville]</dd></div><div><dt>Année</dt><dd>[Année]</dd></div><div><dt>Surface</dt><dd>[Surface]</dd></div><div><dt>Travaux</dt><dd>[Travaux]</dd></div></dl></li>
+<li><div class="ph x"><img src="img/couloir.jpg" alt="Couloir clair avec main courante"></div><h3>Couloir</h3><dl><div><dt>Lieu</dt><dd>[Ville]</dd></div><div><dt>Année</dt><dd>[Année]</dd></div><div><dt>Surface</dt><dd>[Surface]</dd></div><div><dt>Travaux</dt><dd>[Travaux]</dd></div></dl></li>
+<li><div class="ph x"><img src="img/escalier.jpg" alt="Escalier en bois vu du dessus"></div><h3>Escalier</h3><dl><div><dt>Lieu</dt><dd>[Ville]</dd></div><div><dt>Année</dt><dd>[Année]</dd></div><div><dt>Surface</dt><dd>[Surface]</dd></div><div><dt>Travaux</dt><dd>[Travaux]</dd></div></dl></li>
 </ul></div></section>
 <section id="devis"><div><h2>Un projet<br>en tête ?</h2><div><p>Nous vous rappelons pour convenir d'une visite.</p><b>07 61 61 07 86</b></div></div>
-<form id="f"><label for="nom">Nom</label><input id="nom" autocomplete="name"><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel"><label for="ville">Ville du chantier</label><input id="ville"><label for="projet">Votre projet en quelques mots</label><input id="projet"><button>Envoyer ma demande<i></i></button><p id="etat" role="status"></p></form></section>
+<form id="f">
+<div><label for="nom">Nom *</label><input id="nom" autocomplete="name" required></div>
+<div><label for="mail">E-mail *</label><input id="mail" type="email" autocomplete="email" required></div>
+<div><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel"></div>
+<div><label for="ville">Ville du chantier</label><input id="ville"></div>
+<fieldset><legend>Travaux envisagés</legend><label class="case"><input type="checkbox" id="travaux0" name="travaux" value="Peinture"><span>Peinture</span></label><label class="case"><input type="checkbox" id="travaux1" name="travaux" value="Revêtement de sol"><span>Revêtement de sol</span></label><label class="case"><input type="checkbox" id="travaux2" name="travaux" value="Ravalement"><span>Ravalement</span></label><label class="case"><input type="checkbox" id="travaux3" name="travaux" value="Neuf"><span>Neuf</span></label><label class="case"><input type="checkbox" id="travaux4" name="travaux" value="Rénovation"><span>Rénovation</span></label></fieldset>
+<fieldset><legend>Je souhaite être recontacté par</legend><label class="case"><input type="checkbox" id="retour0" name="retour" value="E-mail"><span>E-mail</span></label><label class="case"><input type="checkbox" id="retour1" name="retour" value="Téléphone"><span>Téléphone</span></label></fieldset>
+<div class="large"><label for="projet">Votre projet en quelques mots *</label><textarea id="projet" rows="2" required></textarea></div>
+<div class="large"><button>Envoyer ma demande<i></i></button><p id="etat" role="status"></p></div>
+</form></section>
 <footer><div><p>107 avenue Jean Jaurès<br>93120 La Courneuve</p><p>07 61 61 07 86<br>travaux@szdeco.fr</p><p>Prestations<br>Réalisations<br>Devis et contact</p><p>LinkedIn<br>Mentions légales<br>Confidentialité</p></div><strong>sz déco</strong></footer>
 </main>
 <script>
 {
 // Une ligne par étape. s : échelle, ox/oy : origine, toit/murs/sol : hauteur de chaque couche (px du dessin)
+// h, v : titres du haut de page et des métiers, u : vue d'ensemble
 // T : opacité des surfaces traitées [murs, sol, façade], i : intérieur visible, m : textes métiers
 const F={s:.92,ox:896},E=[
- {s:.8,ox:930,oy:373,toit:185,murs:53,sol:185,i:0,T:[0,0,0],h:1,v:0,m:[0,0,0]},
- {s:.8,ox:930,oy:373,toit:376,murs:185,sol:185,i:1,T:[1,0,0],h:1,v:0,m:[0,0,0]},
- {s:.46,ox:1040,oy:594,toit:1116,murs:665,sol:355,i:1,T:[1,1,1],h:0,v:1,m:[1,1,1]},
- {...F,oy:1025,toit:1916,murs:745,sol:245,i:1,T:[1,0,0],h:0,v:0,m:[1,.22,.22]},
- {...F,oy:721,toit:2316,murs:1335,sol:585,i:1,T:[1,1,0],h:0,v:0,m:[.22,1,.22]},
- {...F,oy:268,toit:2316,murs:1485,sol:1085,i:1,T:[1,1,1],h:0,v:0,m:[.22,.22,1]},
- {s:.8,ox:930,oy:373,toit:185,murs:53,sol:185,i:0,T:[0,0,1],h:1,v:0,m:[0,0,0]}];
+ {s:.8,ox:930,oy:373,toit:185,murs:53,sol:185,i:0,T:[0,0,0],h:1,v:0,u:1,m:[0,0,0]},
+ {s:.8,ox:930,oy:373,toit:376,murs:185,sol:185,i:1,T:[1,0,0],h:1,v:0,u:1,m:[0,0,0]},
+ {s:.46,ox:1040,oy:594,toit:1116,murs:665,sol:355,i:1,T:[1,1,1],h:0,v:1,u:1,m:[1,1,1]},
+ {...F,oy:1025,toit:1916,murs:745,sol:245,i:1,T:[1,0,0],h:0,v:1,u:0,m:[1,.22,.22]},
+ {...F,oy:721,toit:2316,murs:1335,sol:585,i:1,T:[1,1,0],h:0,v:1,u:0,m:[.22,1,.22]},
+ {...F,oy:300,toit:2316,murs:1485,sol:1085,i:1,T:[1,1,1],h:0,v:1,u:0,m:[.22,.22,1]}];
 const O={toit:[-522.92,-50.2],murs:[-464.73,-135.6],sol:[-464.73,-13.8],meubles:[-389.55,130.4],facade:[-464.73,-172]};
 const $=i=>document.getElementById(i),main=$('maison'),M=[...document.querySelectorAll('.metier')];
 const calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -166,7 +185,7 @@ const doux=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 let W=0,H=0,cible=0,pos=-1,raf=0;
 const voir=(e,o)=>{e.style.opacity=o;e.style.visibility=o<.01?'hidden':'visible'};
 function dessine(p){
- const n=Math.min(5,Math.floor(p)),r=Math.min(1,Math.max(0,(p-n-.2)/.65)),t=calme?+(r>.5):doux(r),a=E[n],b=E[n+1],c={};
+ const n=Math.min(E.length-2,Math.floor(p)),r=Math.min(1,Math.max(0,(p-n-.2)/.65)),t=calme?+(r>.5):doux(r),a=E[n],b=E[n+1],c={};
  const petit=W<=800;for(const k in a)c[k]=mix(a[k],b[k],t);
  // textes : l'ancien sort au début, le nouveau entre à la fin
  const txt=(x,y)=>x===y?x:x>y&&y===0?mix(x,0,Math.min(1,t*3)):x===0?mix(0,y,Math.max(0,t*3-2)):mix(x,y,t);
@@ -181,16 +200,22 @@ function dessine(p){
  pose('Sol','sol',c.sol,c.i);pose('SolT','sol',c.sol,c.i*c.T[1]);
  pose('Murs','murs',c.murs,c.i);pose('MursT','murs',c.murs,c.i*c.T[0]);
  pose('Meubles','meubles',c.sol,c.i);pose('Toit','toit',c.toit,1);
- voir($('titre'),c.h);voir($('accroche'),c.h);voir($('vue'),petit?c.v:0);
- M.forEach((e,i)=>{voir(e,petit?Math.max(0,(c.m[i]-.6)/.4)*(1-c.v):c.m[i]);
+ voir($('titre'),c.h);voir($('accroche'),c.h);voir($('vue'),c.v);
+ M.forEach((e,i)=>{voir(e,petit?Math.max(0,(c.m[i]-.6)/.4)*(1-c.u)**3:c.m[i]);
   const bord=dx+(c.ox-464.73*c.s)*f-36,l=e.offsetWidth;e.style.setProperty('--l',petit?'100%':l+(Math.max(l,bord)-l)*Math.max(0,(c.m[i]-.22)/.78)+'px')});
 }
 function boucle(){raf=0;const d=cible-pos;pos=calme||pos<0||Math.abs(d)<.0008?cible:pos+d*.14;dessine(pos);if(pos!==cible)raf=requestAnimationFrame(boucle)}
-function lire(){const s=$('scene');W=s.clientWidth;H=s.clientHeight;cible=Math.min(6,Math.max(0,scrollY/(main.offsetHeight-H)*6));if(!raf)raf=requestAnimationFrame(boucle)}
+function lire(){const s=$('scene');W=s.clientWidth;H=s.clientHeight;cible=Math.min(E.length-1,Math.max(0,scrollY/(main.offsetHeight-H)*(E.length-.65)));if(!raf)raf=requestAnimationFrame(boucle)}
 // Nos chantiers : le scroll vertical fait avancer la rangée. Sur téléphone, on la fait glisser au doigt
 const ch=$('chantiers'),piste=$('piste'),TEMPS=1.6;let course=0;
 function mesure(){const libre=calme||innerWidth<=800;ch.classList.toggle('libre',libre);piste.style.transform='';course=libre?0:Math.max(0,piste.scrollWidth-document.documentElement.clientWidth);ch.style.height=libre?'':innerHeight+course*TEMPS+'px';glisse()}
-function glisse(){if(course)piste.style.transform=`translate3d(${-Math.min(course,Math.max(0,-ch.getBoundingClientRect().top/TEMPS))}px,0,0)`}
+function glisse(){if(course)piste.style.transform=`translate3d(${-Math.min(course,Math.max(0,-ch.getBoundingClientRect().top/TEMPS))}px,0,0)`;parallaxe()}
+// Parallaxe : chaque photo bouge un peu moins vite que son cadre (en hauteur, ou en largeur dans la rangée)
+const cadres=[...document.querySelectorAll('.ph')];
+function parallaxe(){if(calme)return;const w=innerWidth,h=innerHeight;for(const e of cadres){const x=e.classList.contains('x'),b=e.getBoundingClientRect(),t=x?b.width:b.height,v=x?w:h;
+ if(b.bottom<0||b.top>h||b.right<0||b.left>w)continue;const q=Math.max(-1,Math.min(1,((x?b.left:b.top)+t/2-v/2)/((v+t)/2)));e.firstElementChild.style.transform=x?`translate3d(${-q*t*.1}px,0,0)`:`translate3d(0,${-q*t*.1}px,0)`}}
+piste.addEventListener('scroll',parallaxe,{passive:true});
+$('versmetiers').addEventListener('click',e=>{e.preventDefault();scrollTo({top:(main.offsetHeight-innerHeight)*2.05/(E.length-.65),behavior:calme?'auto':'smooth'})});
 addEventListener('scroll',glisse,{passive:true});addEventListener('resize',mesure);mesure();
 $('f').addEventListener('submit',e=>{e.preventDefault();$('etat').textContent="Maquette : le formulaire n'envoie rien pour le moment."});
 addEventListener('scroll',lire,{passive:true});addEventListener('resize',lire);
