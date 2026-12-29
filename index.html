@@ -211,9 +211,9 @@ const F={s:.92,ox:896},E=[
  {...F,oy:1025,toit:1916,murs:745,sol:245,i:1,T:[1,0,0],h:0,v:1,u:0,m:[1,.22,.22]},
  {...F,oy:721,toit:2316,murs:1335,sol:585,i:1,T:[1,1,0],h:0,v:1,u:0,m:[.22,1,.22]},
  {...F,oy:300,toit:2316,murs:1485,sol:1085,i:1,T:[1,1,1],h:0,v:1,u:0,m:[.22,.22,1]}];
-// Sur ordinateur, la maison est plus petite. T : taille des étapes ; les couches voisines gardent leur distance à l'écran
+// Sur ordinateur, la maison est plus petite après le premier écran. T : taille des étapes ; les couches voisines gardent leur distance à l'écran
 const T=.7,D=E.map((e,n)=>{
- if(n<2)return {...e,s:.66,ox:1018,oy:461};
+ if(n<2)return e;
  if(n==2)return {...e,s:.42,ox:1060,oy:592};
  const z=[e.murs,e.sol,0][n-3],c=[455,474,509][n-3],q=e.s/T,k=x=>z+(x-z)*q;
  return {...e,s:T,ox:992,oy:[490,490,500][n-3]-(c-e.oy)/e.s*T,toit:k(e.toit),murs:k(e.murs),sol:k(e.sol),fac:k(0)}}).map(e=>({fac:0,...e}));
