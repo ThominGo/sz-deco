@@ -75,6 +75,14 @@ h3 button{all:unset;cursor:pointer}.metier{cursor:pointer}
  .metier{width:auto;top:auto!important;bottom:0;left:0;right:0;padding:1px 16px 92px;background:#F3F3F1}.metier::before{left:16px;right:16px;width:auto}
 }
 
+/* invitation au scroll : la flèche descend en boucle */
+#defile{all:unset;position:absolute;z-index:2;right:24px;bottom:24px;display:flex;align-items:center;gap:14px;cursor:pointer;font:16px/1.45 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:-.02em}
+#defile i{width:40px;height:40px;border:1px solid #141414;border-radius:4px;background:#F3F3F1;overflow:hidden;display:grid;place-items:center;box-sizing:border-box;transition:background .25s,color .25s;transform:none}
+#defile i::before{content:"";width:14px;height:18px;background:currentColor;clip-path:polygon(45% 0,55% 0,55% 82%,93% 53%,100% 60%,50% 100%,0 60%,7% 53%,45% 82%);animation:descend 2.2s cubic-bezier(.76,0,.24,1) infinite}
+@keyframes descend{0%{transform:translateY(-32px)}28%,74%{transform:none}100%{transform:translateY(32px)}}
+#defile:hover i,#defile:focus-visible i{background:#171717;color:#F3F3F1}
+@media(prefers-reduced-motion:reduce){#defile i::before{animation:none}}
+@media(max-width:800px){#defile{right:16px;bottom:28px}#defile span{display:none}}
 section h3{font-family:inherit}
 #avant{display:grid;grid-template-columns:minmax(0,366fr) minmax(0,543fr) minmax(0,543fr);gap:12px;padding:120px 24px}
 #avant p{margin-top:18px;max-width:230px}#avant h2{margin-left:-4px}
@@ -109,11 +117,18 @@ button:focus-visible{outline:2px solid #141414;outline-offset:3px}
 #devis #etat{max-width:none;min-height:23px;margin-top:8px}
 /* le pied reste collé en bas, sous la page, qui le découvre en remontant */
 main>section{position:relative;z-index:1;background:#F3F3F1}
-@media(max-aspect-ratio:9/4){footer{position:sticky;bottom:0;z-index:0}}
 footer{padding:40px 24px 0;overflow:hidden;background:#FF4B14;color:#F3F3F1}footer>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 strong{display:block;font:400 31.3vw/1 AHG,"Helvetica Neue",Helvetica,sans-serif;letter-spacing:-.06em;margin:-1vw -24px 0;padding:3vw 24px 0 calc(24px - 1vw);white-space:nowrap}
-/* la souris peint les lettres, puis la peinture s'efface */
-strong.peint{color:transparent;background-color:#F3F3F1;-webkit-background-clip:text;background-clip:text;background-repeat:no-repeat}
+/* rouleau : il suit la souris et peint le pied en gris tant qu'on reste appuyé */
+footer{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+@media(max-aspect-ratio:9/4){footer{position:sticky;bottom:0;z-index:0}}
+#peinture{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#rouleau{position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .2s}#rouleau.la{opacity:1}
+#rouleau svg{position:absolute;inset:auto;left:-75px;top:-20px;width:150px;height:190px;overflow:visible;transform-origin:75px 20px}
+#rouleau span{position:absolute;left:90px;top:26px;white-space:nowrap;font:14px/20px "Geist Mono",ui-monospace,Menlo,monospace;background:#171717;color:#F3F3F1;border-radius:4px;padding:6px 10px;transition:opacity .3s}
+#rouleau.gauche span{left:auto;right:90px}#rouleau.vu span{opacity:0}
+@media(hover:hover){footer{cursor:none}}
+@media(max-width:800px){#rouleau svg{scale:.7}#rouleau span{display:none}}
 .libre{padding-bottom:80px}.libre .cadre{position:static;height:auto;overflow:visible}
 .libre #piste{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:16px}.libre #piste li{scroll-snap-align:start}.libre #piste .ph{flex:none;aspect-ratio:420/620}
 @media(max-width:1250px){.metier p{font-size:13.5px}}
@@ -179,6 +194,7 @@ strong.peint{color:transparent;background-color:#F3F3F1;-webkit-background-clip:
 <path stroke="#171717" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" d="M4 316.3L692.9 714M4 316.3L4 328.6L692.9 726.4M263.6 4L4 316.3M901.5 235.1L523.1 16.6L263.6 4M263.6 4L901.5 372.3M692.9 726.4L692.9 714M692.9 714L721.5 679.6M692.9 726.4L741.2 668.2M721.5 679.6L945.1 410.6M741.2 668.2L952.4 414.1M741.2 668.2L1163.7 424.3M945.2 249.1L901.5 223.9M901.5 223.9L901.5 235.1M988.8 223.9L945.2 198.7L901.5 223.9M901.5 235.1L901.5 372.3M901.5 372.3L901.5 385.5L945.1 410.6M945.2 260.3L945.2 249.1M988.8 223.9L945.2 249.1M945.2 397.5L945.2 260.3M945.2 410.5L945.2 397.5M945.2 410.7L952.4 406.5M952.4 406.5L960.1 402.1M952.4 414.1L952.4 408M952.4 414.1L1163.7 424.3M960.1 402.1L1212 414.3M960.1 402.1L988.8 385.5L988.8 285.5M988.8 285.5L988.8 223.9M1212 414.3L988.8 285.5M1163.7 424.3L1212 426.7L1212 414.3"/></g>
 </svg>
 <h1 class="grand" id="titre">Ce qui se voit,<br>c'est notre métier.</h1>
+<button type="button" id="defile" aria-label="Faire défiler"><span>Faites défiler</span><i></i></button>
 <h2 id="vue">Ce que nous<br>savons faire.</h2>
 <div class="metier" style="top:38.6%"><h3><button type="button">Peinture et enduits</button></h3><p>Murs, plafonds et boiseries, en neuf ou en rénovation. Stucco, patines et revêtements muraux.</p></div>
 <div class="metier" style="top:60.4%"><h3><button type="button">Sols</button></h3><p>Parquet, moquette, PVC et linoléum.</p></div>
@@ -205,7 +221,8 @@ strong.peint{color:transparent;background-color:#F3F3F1;-webkit-background-clip:
 <div class="large"><label for="projet">Votre projet en quelques mots *</label><textarea id="projet" rows="1" required></textarea></div>
 <div class="large"><button>Envoyer ma demande<i></i></button><p id="etat" role="status"></p></div>
 </form></section>
-<footer><div><p>107 avenue Jean Jaurès<br>93120 La Courneuve</p><p>07 61 61 07 86<br>travaux@szdeco.fr</p><p>Prestations<br>Réalisations<br>Devis et contact</p><p>LinkedIn<br>Mentions légales<br>Confidentialité</p></div><strong>sz déco</strong></footer>
+<footer><div><p>107 avenue Jean Jaurès<br>93120 La Courneuve</p><p>07 61 61 07 86<br>travaux@szdeco.fr</p><p>Prestations<br>Réalisations<br>Devis et contact</p><p>LinkedIn<br>Mentions légales<br>Confidentialité</p></div><strong>sz déco</strong><canvas id="peinture" aria-hidden="true"></canvas>
+<div id="rouleau" aria-hidden="true"><svg viewBox="0 0 150 190"><g stroke="#171717" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M130 20H143V64H75V100" stroke-width="7"/><path d="M130 20H143V64H75V100" stroke="#F3F3F1" stroke-width="4"/><path d="M68 98H82L86 180Q75 190 64 180Z" fill="#171717"/><rect x="18" y="4" width="114" height="32" rx="4" fill="#E8E8E8"/><path d="M26 4V36M124 4V36"/></g></svg><span>Restez appuyé pour peindre</span></div></footer>
 </main>
 <script>
 {
@@ -255,7 +272,7 @@ function dessine(p){
  pose('Sol','sol',c.sol,c.i);pose('SolT','sol',c.sol,c.i*c.T[1]);
  pose('Murs','murs',c.murs,c.i);pose('MursT','murs',c.murs,c.i*c.T[0]);
  pose('Meubles','meubles',c.sol,c.i);pose('Toit','toit',c.toit,1);
- voir($('titre'),c.h);voir($('accroche'),c.h);voir($('vue'),c.v);voir($('etapes'),c.v);boutonsEtat(c);
+ voir($('titre'),c.h);voir($('accroche'),c.h);voir($('defile'),c.h);voir($('vue'),c.v);voir($('etapes'),c.v);boutonsEtat(c);
  M.forEach((e,i)=>{voir(e,petit?Math.max(0,(c.m[i]-.6)/.4)*(1-c.u)**3:c.m[i]);
   const bord=dx+(c.ox-464.73*c.s)*f-36,l=e.offsetWidth;e.style.setProperty('--l',petit?'100%':l+(Math.max(l,bord)-l)*Math.max(0,(c.m[i]-.22)/.78)+'px')});
 }
@@ -277,7 +294,7 @@ function vers(y){cancelAnimationFrame(trajet);y=Math.min(y,document.documentElem
 for(const e of ['wheel','touchstart','keydown'])addEventListener(e,()=>cancelAnimationFrame(trajet),{passive:true});
 const haut=e=>e.getBoundingClientRect().top+scrollY,etape=n=>vers((main.offsetHeight-innerHeight)*n/(E.length-.65));
 const clic=(e,f)=>e.addEventListener('click',v=>{v.preventDefault();f()});
-clic($('logo'),()=>vers(0));clic($('l1'),()=>etape(2.02));clic($('l2'),()=>vers(haut(ch)));clic($('cta'),()=>vers(haut($('devis'))));
+clic($('logo'),()=>vers(0));clic($('defile'),()=>etape(2.02));clic($('l1'),()=>etape(2.02));clic($('l2'),()=>vers(haut(ch)));clic($('cta'),()=>vers(haut($('devis'))));
 const boutons=[...$('etapes').children];
 M.forEach((b,i)=>b.addEventListener('click',()=>etape(3.02+i)));
 boutons.forEach((b,i)=>b.addEventListener('click',()=>etape(3.02+i)));
@@ -292,15 +309,33 @@ addEventListener('scroll',glisse,{passive:true});addEventListener('resize',mesur
 $('f').addEventListener('submit',e=>{e.preventDefault();$('etat').textContent="Maquette : le formulaire n'envoie rien pour le moment."});
 addEventListener('scroll',lire,{passive:true});addEventListener('resize',lire);
 lire();
-// Pied de page : la souris passe un coup de peinture noire sur « sz déco », qui s'efface en une seconde
-const mot=document.querySelector('strong'),SECHE=1100;let taches=[],der=null,anime=0;
-function peins(t){taches=taches.filter(a=>t-a.t<SECHE);const R=mot.offsetHeight*.17;mot.classList.toggle('peint',taches.length>0);
- mot.style.backgroundImage=taches.map(a=>{const k=1-Math.max(0,t-a.t)/SECHE,q=R*Math.min(1,k*1.6);return `radial-gradient(circle at ${a.x}px ${a.y}px,#171717 ${Math.max(0,q-1)}px,transparent ${q}px)`}).join(',');
- anime=taches.length?requestAnimationFrame(peins):0}
-function tache(e){if(calme)return;const b=mot.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,t=performance.now(),pas=b.height*.045,d=der?Math.hypot(x-der.x,y-der.y):1e9;if(d<pas)return;
- const n=der&&t-der.t<120?Math.min(16,Math.ceil(d/pas)):1,o=der||{x,y};for(let i=1;i<=n;i++)taches.push({x:Math.round(n>1?o.x+(x-o.x)*i/n:x),y:Math.round(n>1?o.y+(y-o.y)*i/n:y),t});
- taches=taches.slice(-90);der={x,y,t};if(!anime)anime=requestAnimationFrame(peins)}
-mot.addEventListener('pointermove',tache);mot.addEventListener('pointerdown',tache);mot.addEventListener('pointerleave',()=>der=null);
+// Pied de page : un rouleau suit la souris et peint en gris tant qu'on reste appuyé.
+// « fini » est le pied déjà peint (fond gris, logo orange, textes noirs) : chaque passage du rouleau le découvre.
+const pied=document.querySelector('footer'),toile=$('peinture'),pinceau=toile.getContext('2d'),rouleau=$('rouleau'),manche=rouleau.querySelector('svg');
+let motif=null,ech=1,appui=false,tete=null,angle=0,sale=false;
+function prepare(){const b=pied.getBoundingClientRect();ech=Math.min(2,devicePixelRatio||1);const w=toile.width=Math.round(b.width*ech),h=toile.height=Math.round(b.height*ech),fini=document.createElement('canvas');fini.width=w;fini.height=h;
+ const g=fini.getContext('2d');g.fillStyle='#E8E8E8';g.fillRect(0,0,w,h);g.scale(ech,ech);
+ const lettres=document.createTreeWalker(pied,NodeFilter.SHOW_TEXT),rg=document.createRange();
+ while(lettres.nextNode()){const n=lettres.currentNode,p=n.parentElement;if(!p.closest('strong,p'))continue;const st=getComputedStyle(p);g.font=`${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;g.fillStyle=p.closest('strong')?'#FF4B14':'#141414';const m=g.measureText('é').fontBoundingBoxAscent;
+  for(let i=0;i<n.length;i++){if(!n.data[i].trim())continue;rg.setStart(n,i);rg.setEnd(n,i+1);const c=rg.getBoundingClientRect();g.fillText(n.data[i],c.left-b.left,c.top-b.top+m)}}
+ motif=pinceau.createPattern(fini,'no-repeat');sale=false}
+function passe(a,b){pinceau.fillStyle=motif;const L=(innerWidth>800?57:40)*ech,bout=(t,q)=>[t.x*ech+Math.cos(t.a)*q,t.y*ech+Math.sin(t.a)*q],bande=(u,v)=>{pinceau.beginPath();pinceau.moveTo(...bout(a,u));pinceau.lineTo(...bout(a,v));pinceau.lineTo(...bout(b,v));pinceau.lineTo(...bout(b,u));pinceau.fill()};
+ bande(-L,L);for(let k=1;k<4;k++)for(const c of [-1,1])if(Math.random()>k*.28)bande(c*(L+k*2.2*ech),c*(L+(k*2.2+1.2)*ech));
+ pinceau.save();pinceau.translate(b.x*ech,b.y*ech);pinceau.rotate(b.a);pinceau.beginPath();pinceau.rect(-L,-5*ech,2*L,10*ech);pinceau.restore();pinceau.fill();sale=true}
+function bouge(e){const b=pied.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+ // la tête se met en travers du mouvement, sans jamais se retourner
+ if(tete){const dx=x-tete.x,dy=y-tete.y,d=Math.hypot(dx,dy);if(d<1.5&&e.type==='pointermove')return;if(d>=1.5){let k=Math.atan2(dy,dx)+Math.PI/2-angle;k-=Math.PI*Math.round(k/Math.PI);angle+=k*Math.min(1,d/45)}}
+ const t={x,y,a:angle};if(appui)passe(tete||t,t);tete=t;
+ rouleau.style.transform=`translate(${x}px,${y}px)`;manche.style.transform=`rotate(${angle}rad)`;rouleau.classList.toggle('gauche',x>b.width-330);rouleau.classList.add('la')}
+const lache=()=>{appui=false};
+pied.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'&&!appui)return;for(const v of (e.getCoalescedEvents&&appui?e.getCoalescedEvents():[]))bouge(v);bouge(e)});
+pied.addEventListener('pointerdown',e=>{if(e.button)return;if(e.pointerType==='mouse')e.preventDefault();if(!motif)prepare();if(e.pointerType!=='mouse')tete=null;appui=true;bouge(e);rouleau.classList.add('vu')});
+pied.addEventListener('pointerleave',()=>{tete=null;rouleau.classList.remove('la')});
+for(const n of ['pointerup','pointercancel','blur'])addEventListener(n,lache);
+addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')rouleau.classList.remove('la')});
+// le pied redevient orange quand on l'a quitté, ou si la fenêtre change de taille
+addEventListener('scroll',()=>{if(sale&&$('devis').getBoundingClientRect().bottom>innerHeight+2){pinceau.clearRect(0,0,toile.width,toile.height);sale=false}},{passive:true});
+let large=innerWidth;addEventListener('resize',()=>{if(innerWidth!==large){large=innerWidth;motif=null;toile.width=toile.width}});
 }
 </script>
 </body></html>
